@@ -1,0 +1,279 @@
+{\rtf1\ansi\ansicpg1251\cocoartf2759
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 /*CREATE TABLE proj."storage" (\
+  STORAGE_ID integer primary key,\
+  ADDRESS char(64) not null\
+)*/\
+\
+\
+/*CREATE TABLE proj."darkstore" (\
+  DARKSTORE_ID integer primary key,\
+  STORAGE_ID integer,\
+  FOREIGN KEY (STORAGE_ID) REFERENCES proj."storage" (STORAGE_ID),\
+  ADDRESS char(64) not null\
+);*/\
+\
+/*CREATE TABLE proj."product" (\
+  PRODUCT_ID integer primary key,\
+  TITLE char(64) not null,\
+  PRICE numeric,\
+  CATEGORY char(64),\
+  check (price > 0),\
+  check (category = 'food' or category = 'beverage' or category = 'fruit' or category = 'vegetable' or category = 'other')\
+)*/\
+\
+/*CREATE TABLE proj."darkstore-product" (\
+  DARKSTORE_ID integer,\
+  FOREIGN KEY (DARKSTORE_ID) REFERENCES proj."darkstore" (DARKSTORE_ID),\
+  PRODUCT_ID integer,\
+  FOREIGN KEY (PRODUCT_ID) REFERENCES proj."product" (PRODUCT_ID),\
+  AMOUNT integer,\
+  check (amount > 0)\
+)*/\
+\
+/*CREATE TABLE proj."courier" (\
+  COURIER_ID integer primary key,\
+  DARKSTORE_ID integer,\
+  FOREIGN KEY (DARKSTORE_ID) REFERENCES proj."darkstore" (DARKSTORE_ID),\
+  NAME char(64) not null,\
+  PHONE_NO integer not null,\
+  PASSPORT_NO integer not null,\
+  BIRTH_DT timestamp not null\
+)*/\
+\
+/*CREATE TABLE proj."client" (\
+  CLIENT_ID integer primary key,\
+  NAME char(64) not null,\
+  PHONE_NO integer not null,\
+  BIRTH_DT timestamp not null\
+)*/\
+\
+/*CREATE TABLE proj."order" (\
+  ORDER_ID integer primary key,\
+  COURIER_ID integer,\
+  FOREIGN KEY (COURIER_ID) REFERENCES proj."courier" (COURIER_ID),\
+  CLIENT_ID integer,\
+  FOREIGN KEY (CLIENT_ID) REFERENCES proj."client" (CLIENT_ID),\
+  DESTINATION char(64) not null,\
+  TIME timestamp not null\
+)*/\
+\
+/*CREATE TABLE proj."order-product" (\
+  ORDER_ID integer,\
+  FOREIGN KEY (ORDER_ID) REFERENCES proj."order" (ORDER_ID),\
+  PRODUCT_ID integer,\
+  FOREIGN KEY (PRODUCT_ID) REFERENCES proj."product" (PRODUCT_ID),\
+  AMOUNT integer,\
+  check (amount > 0)\
+)*/\
+\
+--ALTER TABLE proj."client" ADD GENDER char(1) check (GENDER = 'F' OR GENDER = 'M');\
+\
+/*INSERT INTO proj."storage" (STORAGE_ID, ADDRESS) VALUES\
+(1, 'Dolgoprudny, Pervomayskaya 5'),\
+(2, 'Dolgoprudny, Pervomayskaya 6'),\
+(3, 'Dolgoprudny, Pervomayskaya 7'),\
+(4, 'Dolgoprudny, Pervomayskaya 8'),\
+(5, 'Dolgoprudny, Pervomayskaya 9'),\
+(6, 'Dolgoprudny, Pervomayskaya 10'),\
+(7, 'Dolgoprudny, Pervomayskaya 11'),\
+(8, 'Dolgoprudny, Pervomayskaya 30 7'),\
+(9, 'Dolgoprudny, Pervomayskaya 30 8');\
+(10, 'Moscow, Tverskaya 1'),\
+(11, 'Moscow, Tverskaya 2'),\
+(12, 'Moscow, Tverskaya 3'),\
+(13, 'Moscow, Tverskaya 4'),\
+(14, 'Moscow, Tverskaya 5'),\
+(15, 'Moscow, Tverskaya 6');*/\
+\
+/*INSERT INTO proj."darkstore" (DARKSTORE_ID, STORAGE_ID, ADDRESS) VALUES\
+(1, 1, 'Dolgoprudny, Institutsky Pereulok 1'),\
+(2, 1, 'Dolgoprudny, Institutsky Pereulok 2'),\
+(3, 2, 'Dolgoprudny, Institutsky Pereulok 3'),\
+(4, 3, 'Dolgoprudny, Institutsky Pereulok 4'),\
+(5, 3, 'Dolgoprudny, Institutsky Pereulok 5'),\
+(6, 4, 'Dolgoprudny, Institutsky Pereulok 6'),\
+(7, 5, 'Dolgoprudny, Institutsky Pereulok 7'),\
+(8, 6, 'Dolgoprudny, Institutsky Pereulok 8'),\
+(9, 6, 'Dolgoprudny, Institutsky Pereulok 9'),\
+(10, 7, 'Dolgoprudny, Institutsky Pereulok 10'),\
+(11, 8, 'Dolgoprudny, Institutsky Pereulok 11'),\
+(12, 8, 'Dolgoprudny, Institutsky Pereulok 22'),\
+(13, 8, 'Dolgoprudny, Institutsky Pereulok 33'),\
+(14,  9, 'Moscow, Arbat 1'),\
+(15,  9, 'Moscow, Arbat 2'),\
+(16,  9, 'Moscow, Arbat 3'),\
+(17,  10, 'Moscow, Arbat 4'),\
+(18,  11, 'Moscow, Arbat 5'),\
+(19,  12, 'Moscow, Arbat 6'),\
+(20,  12, 'Moscow, Arbat 6'),\
+(21,  13, 'Moscow, Arbat 7'),\
+(22,  14, 'Moscow, Arbat 8'),\
+(23,  14, 'Moscow, Arbat 9'),\
+(24,  15, 'Moscow, Arbat 10');*/\
+\
+/*INSERT INTO proj."product" (PRODUCT_ID, TITLE, PRICE, CATEGORY) VALUES\
+(1, 'banana', 100.5, 'fruit'),\
+(2, 'apple', 60, 'fruit'),\
+(3, 'tomatoes', 150, 'vegetable'),\
+(4, 'cucumber', 70, 'vegetable'),\
+(5, 'coke', 75.4, 'beverage'),\
+(6, 'water', 40, 'beverage'),\
+(7, 'redbull', 150, 'beverage'),\
+(17, 'chocolate', 100, 'food'),\
+(8, 'pasta', 200, 'food'),\
+(9, 'meat', 300, 'food'),\
+(10, 'chicken', 200, 'food'),\
+(11, 'book', 500, 'other'),\
+(12, 'batteries', 150, 'other'),\
+(13, 'peach', 60, 'fruit'),\
+(14, 'onion', '30', 'vegetable'),\
+(15, 'potato', '75', 'vegetable'),\
+(16, 'milk', '100', 'beverage');*/\
+\
+/*INSERT INTO proj."darkstore-product" (DARKSTORE_ID, PRODUCT_ID, AMOUNT) VALUES\
+(1, 1, 10), (1, 2, 15),\
+(2, 3, 20), (2, 4, 25), (2, 5, 30),\
+(3, 6, 10),\
+(4, 7, 15),\
+(5, 8, 20), (5, 9, 25),\
+(6, 10, 30),\
+(7, 11, 10), (7, 12, 15),\
+(8, 13, 20), (8, 14, 25), (8, 15, 30),\
+(9, 16, 35), (9, 17, 40),\
+(10, 1, 10), (10, 2, 15),\
+(11, 3, 20), (11, 4, 25), (11, 5, 30),\
+(12, 6, 10),\
+(13, 7, 15),\
+(14, 8, 20), (14, 9, 25),\
+(15, 10, 30),\
+(16, 11, 10), (16, 12, 15),\
+(17, 13, 20), (17, 14, 25), (17, 15, 30),\
+(18, 16, 35), (18, 17, 40),\
+(19, 1, 10), (19, 2, 15),\
+(20, 3, 20), (20, 4, 25), (20, 5, 30),\
+(21, 6, 10),\
+(22, 7, 15),\
+(23, 8, 20), (23, 9, 25),\
+(24, 10, 30);*/\
+\
+/*INSERT INTO proj."courier" (COURIER_ID, DARKSTORE_ID, NAME, PHONE_NO, PASSPORT_NO, BIRTH_DT) VALUES\
+(1, 1, 'Ivanov Ivan Ivanovich', 89111111111, 4511111111, '1990-01-01'),\
+(2, 1, 'Ivanov Vladimir Ivanovich', 89111111112, 4511111112, '1990-01-02'),\
+(3, 2, 'Smirnov Ivan Ivanovich', 89111111113, 4511111113, '1991-04-23'),\
+(4, 3, 'Kornienko Sergey Mikhailovich', 89296133075, 4511111114, '2004-06-30'),\
+(5, 4, 'Orlov Sergey Mikhailovich', 89296133375, 4511111314, '2000-02-19'),\
+(6, 5, 'Orlov Vladimir Mikhailovich', 89296133385, 4511141314, '2000-01-29'),\
+(7, 6, 'Smirnov Sergey Mikhailovich', 89296133379, 4511111317, '1998-05-22'),\
+(8, 7, 'Smirnova Yevgenia Vladimirovna', 89296134375, 4511112314, '1984-09-19'),\
+(9, 7, 'Smirnova Yulia Vladimirovna', 89222232244, 4511244111, '1994-08-29'),\
+(10, 8, 'Petrov Pavel Petrovich', 89123456789, 4522222222, '1992-03-15'),\
+(11, 8, 'Sidorov Sergey Petrovich', 89123456788, 4522222223, '1990-08-27'),\
+(12, 9, 'Mikhailov Ivan Andreevich', 89123456787, 4522222224, '1993-05-20'),\
+(13, 10, 'Ivanova Ekaterina Ivanovna', 89123456786, 4522222225, '1991-11-10'),\
+(14, 10, 'Popov Anton Andreevich', 89123456785, 4522222226, '1994-09-07'),\
+(15, 11, 'Kuznetsov Dmitry Vitalievich', 89123456784, 4522222227, '1989-07-30'),\
+(16, 12, 'Volkova Maria Ivanovna', 89123456783, 4522222228, '1995-02-25'),\
+(17, 12, 'Egorov Sergey Alekseevich', 89123456782, 4522222229, '1992-10-12'),\
+(18, 13, 'Bogdanova Natalia Sergeevna', 89123456781, 4522222230, '1993-08-05'),\
+(19, 14, 'Kozlov Anton Alekseevich', 89123456780, 4522222231, '1990-06-18'),\
+(20, 14, 'Sokolov Dmitry Ivanovich', 89123456779, 4522222232, '1991-04-03'),\
+(21, 15, 'Romanova Ekaterina Petrovna', 89123456778, 4522222233, '1988-12-26'),\
+(22, 16, 'Belova Marina Sergeevna', 89123456777, 4522222234, '1994-10-09'),\
+(23, 16, 'Smirnov Ivan Petrovich', 89123456776, 4522222235, '1993-09-22'),\
+(24, 17, 'Fedorova Maria Alekseevna', 89123456775, 4522222236, '1992-07-15'),\
+(25, 18, 'Alexeev Ivan Dmitrievich', 89123456774, 4522222237, '1991-05-28'),\
+(26, 19, 'Ivanova Maria', 79123456773, 4522222238, '1990-04-17'),\
+(27, 19, 'Petrov Alexey Petrovich', 79123456772, 4522222239, '1992-09-30'),\
+(28, 20, 'Smirnov Artem Petrovich', 79123456771, 4522222240, '1995-11-12'),\
+(29, 21, 'Kuznetsova Olga', 79123456770, 4522222241, '1991-07-25'),\
+(30, 21, 'Vasiliev Denis Petrovich', 79123456769, 4522222242, '1993-02-28'),\
+(31, 22, 'Lennon John', 89999999999, 19931393, '1940-10-09'),\
+(32, 23, 'Thomas Yorke', 89999999978, 238383492, '1968-10-07'),\
+(33, 24, 'Alexeev Adnrey Dmitrievich', 89123456484, 4522223488, '1990-06-28');*/\
+\
+/*INSERT INTO proj."client" (CLIENT_ID, NAME, PHONE_NO, BIRTH_DT, GENDER) VALUES\
+(1, 'Kogan Vladislav Vladimirovich', 89999642978, '2004-01-19', 'M'),\
+(2, 'Ivanov Petr Ivanovich', 89999642979, '1999-05-07', 'M'),\
+(3, 'Petrova Anna Sergeevna', 89999642980, '1988-09-15', 'F'),\
+(4, 'Sidorov Mikhail Petrovich', 89999642981, '1992-12-28', 'M'),\
+(5, 'Smirnova Ekaterina Alexandrovna', 89999642982, '1995-03-02', 'F'),\
+(6, 'Popov Sergey Vitalievich', 89999642983, '1990-06-11', 'M'),\
+(7, 'Kuznetsova Maria Pavlovna', 89999642984, '1998-02-14', 'F'),\
+(8, 'Vasiliev Dmitry Anatolyevich', 89999642985, '1985-11-30', 'M'),\
+(9, 'Fedorova Natalia Alexandrovna', 89999642986, '1983-07-25', 'F'),\
+(10, 'Morozov Alexey Ivanovich', 89999642987, '1991-09-18', 'M'),\
+(11, 'Orlova Anastasia Vladimirovna', 89999642988, '1994-04-05', 'F'),\
+(12, 'Novikov Pavel Sergeevich', 89999642989, '1987-12-01', 'M'),\
+(13, 'Kozlova Yulia Dmitrievna', 89999642990, '1997-08-22', 'F'),\
+(14, 'Semyonova Ekaterina Andreevna', 89999642991, '1989-10-07', 'F'),\
+(15, 'Lebedev Anton Egorovich', 89999642992, '1993-05-16', 'M'),\
+(16, 'Petrov Dmitriy Mikhailovich', 89999642993, '1984-08-20', 'M'),\
+(17, 'Sidorova Anastasiya Alekseevna', 89999642994, '1990-11-25', 'F'),\
+(18, 'Kuzmin Roman Andreevich', 89999642995, '1996-03-07', 'M');*/\
+\
+/*INSERT INTO proj."order" (ORDER_ID, COURIER_ID, CLIENT_ID, DESTINATION, TIME) VALUES\
+(1, 1, 1, 'Dolgoprudny, Dolgoprudnaya 1', '2024-01-20 10:00:00'),\
+(2, 2, 2, 'Dolgoprudny, Dolgoprudnaya 2', '2024-01-21 11:30:00'),\
+(3, 3, 3, 'Dolgoprudny, Dolgoprudnaya 3', '2024-01-22 12:45:00'),\
+(4, 4, 4, 'Dolgoprudny, Dolgoprudnaya 4', '2024-02-20 14:15:00'),\
+(5, 12, 1, 'Dolgoprudny, Dolgoprudnaya 1', '2024-02-22 12:00:00'),\
+(6, 10, 6, 'Dolgoprudny, Dolgoprudnaya 6', '2024-02-22 12:30:00'),\
+(7, 3, 7, 'Dolgoprudny, Dolgoprudnaya 7', '2024-02-24 12:45:15'),\
+(8, 4, 1, 'Dolgoprudny, Dolgoprudnaya 1', '2024-02-24 15:15:00'),\
+(9, 20, 9, 'Moscow, Ulitsa 1905 goda 1', '2024-03-23 10:00:00'),\
+(10, 21, 13, 'Moscow, Ulitsa 1905 goda 2', '2024-03-23 11:00:00'),\
+(11, 23, 12, 'Moscow, Ulitsa 1905 goda 3', '2024-03-23 13:59:00'),\
+(12, 25, 11, 'Moscow, Ulitsa 1905 goda 4', '2024-03-23 18:00:00'),\
+(13, 26, 11, 'Moscow, Ulitsa 1905 goda 4', '2024-03-24 10:00:00'),\
+(14, 26, 9, 'Moscow, Ulitsa 1905 goda 1', '2024-03-25 13:12:00'),\
+(15, 30, 15, 'Moscow, Ulitsa 1905 goda 6', '2024-03-26 13:12:00'),\
+(16, 23, 18, 'Moscow, Ulitsa 1905 goda 9', '2024-03-26 15:22:30');*/\
+\
+/*INSERT INTO proj."order-product" (ORDER_ID, PRODUCT_ID, AMOUNT) VALUES\
+(1, 1, 3),\
+(1, 2, 2),\
+(2, 3, 2),\
+(2, 4, 1),\
+(3, 5, 3),\
+(3, 6, 1),\
+(4, 7, 2),\
+(4, 8, 2),\
+(5, 9, 2),\
+(5, 10, 3),\
+(6, 11, 1),\
+(6, 12, 2),\
+(7, 13, 3),\
+(7, 14, 1),\
+(8, 15, 4),\
+(8, 16, 1),\
+(9, 1, 3),\
+(9, 2, 2),\
+(10, 3, 2),\
+(10, 4, 1),\
+(11, 5, 3),\
+(11, 6, 1),\
+(12, 7, 2),\
+(12, 8, 2),\
+(13, 9, 2),\
+(13, 10, 3),\
+(14, 11, 1),\
+(14, 12, 2),\
+(15, 13, 3),\
+(15, 14, 1),\
+(16, 15, 4),\
+(16, 16, 1);*/\
+\
+/*INSERT INTO proj."order" (ORDER_ID, COURIER_ID, CLIENT_ID, DESTINATION, TIME) VALUES\
+(17, 4, 1, 'PERVOMAYSKAYA 3A', '2024-03-24 13:12:00');*/\
+\
+/*INSERT INTO proj."order-product" (ORDER_ID, PRODUCT_ID, AMOUNT) VALUES\
+(17, 7, 2),\
+(17, 8, 1);*/\
+\
+}
